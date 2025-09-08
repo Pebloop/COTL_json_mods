@@ -1,0 +1,11 @@
+{
+  "namespace": "Pebloop",
+  "name": "COTL Json Mods Loader",
+  "description": "Load json mods",
+  "version_number": "1.0.0",
+    "dependencies": [
+        "BepInEx-BepInExPack_CultOfTheLamb-5.4.21",
+        "API_dev-COTL_API-0.2.12"
+    ],
+  "website_url": "https://github.com/IngoHHacks/CotLTemplateMod"
+}
