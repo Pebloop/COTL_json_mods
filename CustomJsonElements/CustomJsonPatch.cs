@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Linq;
 using CotlJsonModsLoader.JsonObjects;
 
 namespace CotlJsonModsLoader.CustomJsonElements;
@@ -11,6 +12,18 @@ public class CustomJsonPatch
     public CustomJsonPatch(JsonEvent jsonEvent)
     {
         this.jsonEvent = jsonEvent;
+    }
+
+    private static FollowerTrait.TraitType GetFollowerTraitSpecial(string id)
+    {
+        if (id == "RANDOM")
+        {
+            int random = Random.Range(1, 82 + Plugin.Traits.Count);
+            if (random < 82)
+                return (FollowerTrait.TraitType)random;
+            return Plugin.Traits.ElementAt(random - 81).Value;
+        }
+        return FollowerTrait.TraitType.None;
     }
     
     private static FollowerTrait.TraitType GetFollowerTrait(string id)
@@ -119,12 +132,11 @@ public class CustomJsonPatch
                     follower.Brain.LevelDown();
                     break;
                 case JsonEvent.Action.ADD_TRAIT:
-                    FollowerTrait.TraitType trait = GetFollowerTrait(action.param);
+                    FollowerTrait.TraitType trait = GetFollowerTraitSpecial(action.param);
+                    if (trait ==  FollowerTrait.TraitType.None)
+                        trait = GetFollowerTrait(action.param);
                     if (trait == FollowerTrait.TraitType.None)
-                    {
                         trait = Plugin.Traits[action.param];
-                    }
-                    LogInfo(trait.ToString());
                     follower.Brain.AddTrait(trait, false);
                     break;
             }
